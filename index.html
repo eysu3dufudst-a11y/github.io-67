@@ -3,474 +3,537 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>께랑께랑 - 기능 완성본</title>
+    <title>께랑께랑 - YouTube Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     <style>
-        /* 전역 스타일 */
-        body { margin: 0; background: #0f0f0f; color: white; font-family: Arial, sans-serif; }
-        a { color: white; text-decoration: none; cursor: pointer; }
+        /* 변수 설정 (다크모드 기반) */
+        :root {
+            --bg-color: #0f0f0f;
+            --text-primary: #f1f1f1;
+            --text-secondary: #aaaaaa;
+            --hover-bg: #272727;
+            --border-color: #3f3f3f;
+            --brand-color: #ff0000;
+        }
+
+        /* 기본 리셋 */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', 'Noto Sans KR', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        button { cursor: pointer; border: none; outline: none; }
         .hidden { display: none !important; }
+        .material-symbols-outlined { font-size: 24px; font-weight: 300; }
 
-        /* 네비게이션 바 */
-        nav { display: flex; justify-content: space-between; padding: 16px 24px; background: #1c1c1c; align-items: center; border-bottom: 1px solid #333; }
-        nav h2 { margin: 0; color: #ff0000; cursor: pointer; }
-        .nav-links button { background: #333; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-weight: bold; }
-        .nav-links button.red { background: #ff0000; }
-
-        /* 공통 컨테이너 */
-        .container { padding: 24px; max-width: 1200px; margin: 0 auto; }
-
-        /* 폼 박스 */
-        .form-wrapper { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
-        .box { background: #1c1c1c; padding: 32px; border-radius: 14px; width: 100%; max-width: 380px; }
-        .box h2 { text-align: center; margin-bottom: 20px; }
-        .box input { width: calc(100% - 24px); padding: 12px; margin-bottom: 14px; border-radius: 8px; border: none; background: #2a2a2a; color: white; font-size: 15px; }
-        .box button { width: 100%; padding: 12px; background: #ff0000; border: none; border-radius: 8px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
-
-        /* 그리드 */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-        .video-card { background: #1c1c1c; border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.2s; }
-        .video-card:hover { transform: scale(1.02); }
-        .video-card video { width: 100%; height: 180px; object-fit: cover; background: black; pointer-events: none; }
-        .video-card .info { padding: 12px; }
-        .video-card .info p { margin: 0 0 8px 0; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .video-card .info span { font-size: 13px; color: #aaa; }
-
-        /* 시청 페이지 */
-        .watch-container { display: flex; gap: 24px; flex-wrap: wrap; }
-        .main-video { flex: 3; min-width: 300px; }
-        .main-video video { width: 100%; max-height: 70vh; background: black; border-radius: 12px; outline: none; }
+        /* 상단 네비게이션 바 */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background-color: var(--bg-color); display: flex; align-items: center; justify-content: space-between;
+            padding: 0 16px; z-index: 100;
+        }
+        .header-left { display: flex; align-items: center; gap: 16px; }
+        .menu-btn { background: transparent; color: white; padding: 8px; border-radius: 50%; display: flex; }
+        .menu-btn:hover { background: var(--hover-bg); }
+        .logo { font-size: 20px; font-weight: bold; letter-spacing: -1px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+        .logo span.icon { color: var(--brand-color); font-variation-settings: 'FILL' 1; }
         
-        /* 버튼 스타일 */
-        .action-btn { background: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
-        .action-btn.active { background: #3ea6ff; color: white; }
-        .sub-btn { background: white; color: black; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; margin-left: 12px; transition: 0.2s; }
-        .sub-btn.active { background: #333; color: white; }
+        .search-box { display: flex; align-items: center; max-width: 600px; width: 100%; flex: 1; margin: 0 40px; }
+        .search-box input {
+            flex: 1; background: #121212; border: 1px solid var(--border-color); border-radius: 20px 0 0 20px;
+            padding: 10px 16px; color: white; font-size: 16px; outline: none;
+        }
+        .search-box input:focus { border-color: #1c62b9; }
+        .search-btn {
+            background: #222222; border: 1px solid var(--border-color); border-left: none;
+            border-radius: 0 20px 20px 0; padding: 6px 20px; color: white;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .icon-btn { background: transparent; color: white; padding: 8px; border-radius: 50%; display: flex; }
+        .icon-btn:hover { background: var(--hover-bg); }
+        .login-btn {
+            display: flex; align-items: center; gap: 6px; border: 1px solid var(--border-color);
+            background: transparent; color: #3ea6ff; padding: 6px 15px; border-radius: 18px; font-weight: bold; font-size: 14px;
+        }
+
+        /* 메인 레이아웃 (사이드바 + 콘텐츠) */
+        .app-container { display: flex; margin-top: 56px; height: calc(100vh - 56px); }
+        
+        /* 사이드바 */
+        .sidebar { width: 240px; padding: 12px; overflow-y: auto; background: var(--bg-color); }
+        .sidebar-item { display: flex; align-items: center; gap: 20px; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+        .sidebar-item:hover { background: var(--hover-bg); }
+        .sidebar-item.active { background: var(--hover-bg); font-weight: bold; }
+        .divider { height: 1px; background: var(--border-color); margin: 12px 0; }
+
+        /* 메인 콘텐츠 영역 */
+        .main-content { flex: 1; padding: 24px; overflow-y: auto; background: var(--bg-color); }
+
+        /* 비디오 그리드 (홈 화면) */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px 16px; }
+        .video-card { cursor: pointer; display: flex; flex-direction: column; gap: 12px; }
+        .thumbnail-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; background: #222; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        .thumbnail-wrapper .material-symbols-outlined { font-size: 48px; color: #555; }
+        .video-info { display: flex; gap: 12px; }
+        .channel-avatar { width: 36px; height: 36px; border-radius: 50%; background: #444; flex-shrink: 0; }
+        .video-text h4 { font-size: 16px; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .video-text p { font-size: 14px; color: var(--text-secondary); margin-bottom: 2px; }
+
+        /* 시청 화면 */
+        .watch-container { display: flex; gap: 24px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
+        .player-section { flex: 3; min-width: 300px; }
+        .player-wrapper { width: 100%; aspect-ratio: 16/9; background: black; border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+        .player-wrapper video { width: 100%; height: 100%; outline: none; }
+        .watch-title { font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+        
+        .watch-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+        .channel-info-row { display: flex; align-items: center; gap: 12px; }
+        .sub-btn { background: white; color: black; padding: 10px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; margin-left: 12px; transition: 0.2s; }
+        .sub-btn.subscribed { background: #272727; color: white; }
+        
+        .action-buttons { display: flex; gap: 8px; }
+        .action-pill { display: flex; align-items: center; gap: 6px; background: #272727; padding: 8px 16px; border-radius: 18px; font-size: 14px; font-weight: 500; }
+        .action-pill:hover { background: #3f3f3f; }
+        .action-pill.active { color: #3ea6ff; }
+        .action-pill .material-symbols-outlined { font-size: 20px; }
+
+        .recommend-section { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 12px; }
+        .recommend-card { display: flex; gap: 10px; cursor: pointer; }
+        .rec-thumb { width: 168px; height: 94px; background: #222; border-radius: 8px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
+        .rec-info h4 { font-size: 14px; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .rec-info p { font-size: 12px; color: var(--text-secondary); }
+
+        /* 업로드 & 로그인 폼 */
+        .form-center { display: flex; justify-content: center; align-items: center; height: 100%; }
+        .box { background: var(--hover-bg); padding: 40px; border-radius: 12px; width: 100%; max-width: 450px; text-align: center; }
+        .box h2 { margin-bottom: 24px; font-size: 24px; }
+        .box input { width: 100%; padding: 14px; margin-bottom: 16px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: white; font-size: 16px; outline: none; }
+        .box input:focus { border-color: #3ea6ff; }
+        .box button[type="submit"] { width: 100%; padding: 14px; background: var(--brand-color); color: white; font-weight: bold; font-size: 16px; border-radius: 8px; margin-top: 8px; }
+        .file-drop-area { border: 2px dashed var(--border-color); padding: 40px 20px; border-radius: 8px; margin-bottom: 16px; cursor: pointer; background: var(--bg-color); }
+        .file-drop-area:hover { border-color: #3ea6ff; }
+
     </style>
 </head>
 <body>
 
-<nav>
-    <h2 onclick="showView('home')">께랑께랑</h2>
-    <div class="nav-links" id="auth-buttons"></div>
-</nav>
-
-<div id="view-home" class="container view-section">
-    <h3 style="margin-top: 0;">전체 동영상</h3>
-    <div class="grid" id="video-grid">
-        </div>
-</div>
-
-<div id="view-watch" class="container view-section hidden">
-    <div class="watch-container">
-        <div class="main-video">
-            <video id="watch-video-player" controls autoplay></video>
-            <h2 id="watch-title" style="margin-bottom: 8px;">제목</h2>
-            <div style="display: flex; justify-content: space-between; align-items: center; color: #aaa; margin-bottom: 20px;">
-                <div>
-                    <span id="watch-channel" style="color: white; font-weight: bold; font-size: 16px; cursor: pointer;" onclick="showView('channel')">채널명</span>
-                    <button id="sub-btn" class="sub-btn" onclick="toggleSubscribe()">구독</button>
-                    <span id="watch-views" style="margin-left: 12px;">조회수 0회</span>
-                </div>
-                <div>
-                    <button id="like-btn" class="action-btn" onclick="toggleLike()">👍 좋아요 <span id="like-count">0</span></button>
-                </div>
+    <header>
+        <div class="header-left">
+            <button class="menu-btn"><span class="material-symbols-outlined">menu</span></button>
+            <div class="logo" onclick="navigate('home')">
+                <span class="material-symbols-outlined icon">play_circle</span>
+                <span>께랑께랑</span>
             </div>
         </div>
-    </div>
-</div>
+        <div class="search-box">
+            <input type="text" placeholder="검색">
+            <button class="search-btn"><span class="material-symbols-outlined">search</span></button>
+        </div>
+        <div class="header-right" id="auth-section">
+            </div>
+    </header>
 
-<div id="view-upload" class="container view-section hidden">
-    <div class="form-wrapper">
-        <form class="box" onsubmit="uploadVideo(event)">
-            <h2>새 동영상 업로드</h2>
-            <input type="text" id="upload-title" placeholder="영상 제목을 입력하세요" required>
-            <p style="color: #aaa; font-size: 12px; margin-top: 0;">※ 브라우저 DB 한계상 5MB 이하의 짧은 영상만 권장합니다.</p>
-            <input type="file" id="upload-file" accept="video/*" required style="padding: 0; background: transparent;">
-            <button type="submit" id="upload-submit-btn">업로드 하기</button>
-        </form>
-    </div>
-</div>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-item active" onclick="navigate('home')">
+                <span class="material-symbols-outlined">home</span>
+                <span>홈</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="material-symbols-outlined">app_shortcut</span>
+                <span>Shorts</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="material-symbols-outlined">subscriptions</span>
+                <span>구독</span>
+            </div>
+            <div class="divider"></div>
+            <div class="sidebar-item">
+                <span class="material-symbols-outlined">video_library</span>
+                <span>보관함</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="material-symbols-outlined">history</span>
+                <span>시청 기록</span>
+            </div>
+        </div>
 
-<div id="view-login" class="container view-section hidden">
-    <div class="form-wrapper">
-        <form class="box" onsubmit="event.preventDefault(); login();">
-            <h2>로그인</h2>
-            <input type="text" id="login-id" placeholder="아무 아이디나 입력하세요" required>
-            <button type="submit">로그인</button>
-        </form>
+        <main class="main-content">
+            
+            <div id="view-home" class="view-section">
+                <div class="video-grid" id="video-grid">
+                    </div>
+            </div>
+
+            <div id="view-watch" class="view-section hidden">
+                <div class="watch-container">
+                    <div class="player-section">
+                        <div class="player-wrapper">
+                            <video id="player" controls autoplay></video>
+                        </div>
+                        <h2 class="watch-title" id="w-title">영상 제목</h2>
+                        <div class="watch-actions">
+                            <div class="channel-info-row">
+                                <div class="channel-avatar"></div>
+                                <div>
+                                    <div style="font-weight: bold; font-size: 16px;" id="w-channel">채널명</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">구독자 1.2만명</div>
+                                </div>
+                                <button class="sub-btn" id="sub-btn" onclick="toggleSub()">구독</button>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-pill" id="like-btn" onclick="toggleLike()">
+                                    <span class="material-symbols-outlined">thumb_up</span>
+                                    <span id="w-likes">0</span>
+                                </button>
+                                <button class="action-pill">
+                                    <span class="material-symbols-outlined">share</span> 공유
+                                </button>
+                                <button class="action-pill">
+                                    <span class="material-symbols-outlined">download</span> 오프라인 저장
+                                </button>
+                            </div>
+                        </div>
+                        <div style="background: var(--hover-bg); padding: 16px; border-radius: 12px; font-size: 14px;">
+                            <span style="font-weight: bold; margin-right: 8px;" id="w-views">조회수 0회</span>
+                            <span id="w-date">2023. 10. 25.</span>
+                            <p style="margin-top: 8px;">동영상 설명란입니다. 께랑께랑 플랫폼에 업로드된 영상입니다.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommend-section" id="recommend-grid">
+                        </div>
+                </div>
+            </div>
+
+            <div id="view-upload" class="view-section hidden form-center">
+                <form class="box" onsubmit="handleUpload(event)">
+                    <h2>동영상 업로드</h2>
+                    <div class="file-drop-area" onclick="document.getElementById('file-input').click()">
+                        <span class="material-symbols-outlined" style="font-size: 48px; color: var(--text-secondary);">upload_file</span>
+                        <p style="margin-top: 12px; color: var(--text-secondary);">클릭하여 동영상 파일 선택</p>
+                    </div>
+                    <input type="file" id="file-input" accept="video/*" class="hidden" onchange="updateFileName(this)">
+                    <p id="file-name-display" style="margin-bottom: 16px; color: #3ea6ff; font-size: 14px;"></p>
+                    <input type="text" id="upload-title" placeholder="동영상 제목 추가" required>
+                    <button type="submit" id="upload-btn">업로드</button>
+                </form>
+            </div>
+
+            <div id="view-login" class="view-section hidden form-center">
+                <form class="box" onsubmit="handleLogin(event)">
+                    <span class="material-symbols-outlined" style="font-size: 48px; color: var(--brand-color);">play_circle</span>
+                    <h2 style="margin-top: 8px;">로그인</h2>
+                    <input type="text" id="login-id" placeholder="이메일 또는 아이디" required>
+                    <button type="submit">다음</button>
+                </form>
+            </div>
+
+        </main>
     </div>
-</div>
 
 <script>
-    // === 가상 데이터베이스 (Local Storage) 초기화 ===
-    let currentUser = localStorage.getItem('currentUser') || null;
-    let videos = JSON.parse(localStorage.getItem('videos')) || [];
-    let likesDB = JSON.parse(localStorage.getItem('likesDB')) || {}; // { videoId: true/false }
-    let subsDB = JSON.parse(localStorage.getItem('subsDB')) || {}; // { channelName: true/false }
-    let currentWatchingVideoId = null;
+    // ==========================================
+    // 1. IndexedDB 설정 (성능 최적화의 핵심)
+    // ==========================================
+    let db;
+    const dbName = "KkeRangDB";
+    const request = indexedDB.open(dbName, 1);
 
-    // === 기본 더미 데이터 넣기 (영상이 하나도 없을 때) ===
-    if (videos.length === 0) {
-        videos = [
-            { id: '1', title: '환영합니다! 첫 테스트 영상입니다.', src: 'https://www.w3schools.com/html/mov_bbb.mp4', channel: '께랑께랑 공식', views: 105, likes: 12 },
-            { id: '2', title: '자연의 소리 브이로그', src: 'https://www.w3schools.com/html/mov_bbb.mp4', channel: '힐링채널', views: 42, likes: 5 }
+    request.onupgradeneeded = (event) => {
+        db = event.target.result;
+        // 비디오 원본(Blob)과 메타데이터를 함께 저장하는 테이블 생성
+        if (!db.objectStoreNames.contains('videos')) {
+            db.createObjectStore('videos', { keyPath: 'id' });
+        }
+    };
+
+    request.onsuccess = (event) => {
+        db = event.target.result;
+        initApp(); // DB 연결 성공 시 앱 초기화
+    };
+
+    // ==========================================
+    // 2. 전역 상태 및 유틸리티
+    // ==========================================
+    let currentUser = localStorage.getItem('yt_user') || null;
+    let likesData = JSON.parse(localStorage.getItem('yt_likes')) || {};
+    let subsData = JSON.parse(localStorage.getItem('yt_subs')) || {};
+    let currentVideoId = null;
+    let videoURLCache = {}; // 메모리 누수 방지를 위한 Object URL 캐시
+
+    // 더미 데이터 초기화 함수
+    function getDummyData() {
+        return [
+            { id: 'd1', title: '자연의 경이로움 - 4K 힐링 영상', channel: '내셔널지오그래픽', views: 120400, likes: 5400, blob: null, dummySrc: 'https://www.w3schools.com/html/mov_bbb.mp4' },
+            { id: 'd2', title: '변서준의 하루 브이로그 💻', channel: '코딩하는사람변서준', views: 3200, likes: 210, blob: null, dummySrc: 'https://www.w3schools.com/html/mov_bbb.mp4' }
         ];
-        saveDB();
     }
 
-    // DB 저장 함수
-    function saveDB() {
-        localStorage.setItem('videos', JSON.stringify(videos));
-        localStorage.setItem('likesDB', JSON.stringify(likesDB));
-        localStorage.setItem('subsDB', JSON.stringify(subsDB));
-        localStorage.setItem('currentUser', currentUser);
+    // ==========================================
+    // 3. UI 렌더링 및 라우팅
+    // ==========================================
+    function initApp() {
+        renderAuth();
+        navigate('home');
     }
 
-    // === 네비게이션 및 로그인 로직 ===
-    function renderNav() {
-        const navContainer = document.getElementById('auth-buttons');
+    function renderAuth() {
+        const authSec = document.getElementById('auth-section');
         if (currentUser) {
-            navContainer.innerHTML = `
-                <span style="color: #aaa; margin-right: 12px;">${currentUser}님</span>
-                <button onclick="showView('upload')">동영상 업로드</button>
-                <button class="red" onclick="logout()">로그아웃</button>
+            authSec.innerHTML = `
+                <button class="icon-btn" onclick="navigate('upload')" title="만들기"><span class="material-symbols-outlined">video_call</span></button>
+                <button class="icon-btn"><span class="material-symbols-outlined">notifications</span></button>
+                <div class="channel-avatar" style="background:#3ea6ff; cursor:pointer;" onclick="logout()" title="로그아웃"></div>
             `;
         } else {
-            navContainer.innerHTML = `
-                <button onclick="showView('login')">로그인</button>
+            authSec.innerHTML = `
+                <button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button>
+                <button class="login-btn" onclick="navigate('login')">
+                    <span class="material-symbols-outlined">account_circle</span>로그인
+                </button>
             `;
         }
     }
 
-    function login() {
-        const id = document.getElementById('login-id').value;
-        currentUser = id;
-        saveDB();
-        renderNav();
-        showView('home');
+    function navigate(view) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`view-${view}`).classList.remove('hidden');
+        window.scrollTo(0, 0);
+
+        // 다른 화면으로 갈 때 플레이어 중지
+        if (view !== 'watch') {
+            document.getElementById('player').pause();
+        }
+
+        if (view === 'home') loadHomeVideos();
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        currentUser = document.getElementById('login-id').value;
+        localStorage.setItem('yt_user', currentUser);
+        renderAuth();
+        navigate('home');
     }
 
     function logout() {
-        currentUser = null;
-        saveDB();
-        renderNav();
-        showView('home');
+        if(confirm('로그아웃 하시겠습니까?')) {
+            currentUser = null;
+            localStorage.removeItem('yt_user');
+            renderAuth();
+            navigate('home');
+        }
     }
 
-    // === 화면 전환 및 렌더링 ===
-    function showView(viewId) {
-        document.querySelectorAll('.view-section').forEach(view => view.classList.add('hidden'));
-        document.getElementById('view-' + viewId).classList.remove('hidden');
-        window.scrollTo(0, 0);
-
-        // 비디오 플레이어 정지
-        const player = document.getElementById('watch-video-player');
-        if (viewId !== 'watch') player.pause();
-
-        if (viewId === 'home') renderHome();
+    // ==========================================
+    // 4. 데이터 불러오기 및 홈 렌더링
+    // ==========================================
+    function getAllVideos(callback) {
+        const transaction = db.transaction(['videos'], 'readonly');
+        const store = transaction.objectStore('videos');
+        const request = store.getAll();
+        
+        request.onsuccess = () => {
+            let dbVideos = request.result || [];
+            // DB 데이터와 더미 데이터를 합쳐서 반환 (최신순 정렬)
+            callback([...dbVideos, ...getDummyData()].reverse());
+        };
     }
 
-    function renderHome() {
-        const grid = document.getElementById('video-grid');
-        grid.innerHTML = '';
-        // 최신 영상이 위로 오도록 역순 정렬
-        [...videos].reverse().forEach(video => {
-            const card = document.createElement('div');
-            card.className = 'video-card';
-            card.onclick = () => watchVideo(video.id);
-            card.innerHTML = `
-                <video src="${video.src}"></video>
-                <div class="info">
-                    <p>${video.title}</p>
-                    <span>${video.channel} · 조회수 ${video.views}회</span>
-                </div>
-            `;
-            grid.appendChild(card);
+    function loadHomeVideos() {
+        getAllVideos(videos => {
+            const grid = document.getElementById('video-grid');
+            grid.innerHTML = '';
+            
+            videos.forEach(vid => {
+                // DOM 렌더링 (비디오 태그 대신 썸네일 박스 사용 - 성능 핵심)
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.onclick = () => playVideo(vid);
+                
+                card.innerHTML = `
+                    <div class="thumbnail-wrapper">
+                        <span class="material-symbols-outlined">play_circle</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar"></div>
+                        <div class="video-text">
+                            <h4>${vid.title}</h4>
+                            <p>${vid.channel}</p>
+                            <p>조회수 ${vid.views.toLocaleString()}회 · 방금 전</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
         });
     }
 
-    // === 시청, 좋아요, 구독 로직 ===
-    function watchVideo(id) {
-        const video = videos.find(v => v.id === id);
-        if(!video) return;
-
-        currentWatchingVideoId = id;
+    // ==========================================
+    // 5. 시청 화면 처리 (Object URL 사용)
+    // ==========================================
+    function playVideo(vid) {
+        currentVideoId = vid.id;
+        const player = document.getElementById('player');
         
-        // 조회수 증가
-        video.views += 1;
-        saveDB();
+        // 메모리 관리를 위해 기존 Object URL 해제
+        if (videoURLCache[player.src]) {
+            URL.revokeObjectURL(player.src);
+            delete videoURLCache[player.src];
+        }
 
-        // UI 업데이트
-        document.getElementById('watch-video-player').src = video.src;
-        document.getElementById('watch-title').innerText = video.title;
-        document.getElementById('watch-channel').innerText = video.channel;
-        document.getElementById('watch-views').innerText = `조회수 ${video.views}회`;
-        document.getElementById('like-count').innerText = video.likes;
+        // 실제 파일(Blob)이 있으면 Object URL 생성, 없으면 더미 링크 사용
+        if (vid.blob) {
+            const objectUrl = URL.createObjectURL(vid.blob);
+            videoURLCache[objectUrl] = true;
+            player.src = objectUrl;
+        } else {
+            player.src = vid.dummySrc;
+        }
 
-        // 버튼 상태 업데이트
-        updateLikeButton();
-        updateSubButton(video.channel);
+        document.getElementById('w-title').innerText = vid.title;
+        document.getElementById('w-channel').innerText = vid.channel;
+        document.getElementById('w-views').innerText = `조회수 ${vid.views.toLocaleString()}회`;
+        document.getElementById('w-likes').innerText = vid.likes.toLocaleString();
 
-        showView('watch');
+        updateLikeSubUI();
+        loadRecommendations();
+        navigate('watch');
+    }
+
+    function updateLikeSubUI() {
+        const likeBtn = document.getElementById('like-btn');
+        const subBtn = document.getElementById('sub-btn');
+        const channelName = document.getElementById('w-channel').innerText;
+
+        if (likesData[`${currentUser}_${currentVideoId}`]) {
+            likeBtn.classList.add('active');
+        } else {
+            likeBtn.classList.remove('active');
+        }
+
+        if (subsData[`${currentUser}_${channelName}`]) {
+            subBtn.classList.add('subscribed');
+            subBtn.innerText = '구독중';
+        } else {
+            subBtn.classList.remove('subscribed');
+            subBtn.innerText = '구독';
+        }
     }
 
     function toggleLike() {
-        if (!currentUser) return alert('로그인이 필요합니다!');
-        const video = videos.find(v => v.id === currentWatchingVideoId);
-        const likeKey = `${currentUser}_${video.id}`;
+        if (!currentUser) return alert('로그인 후 이용 가능합니다.');
+        const key = `${currentUser}_${currentVideoId}`;
+        const likesElem = document.getElementById('w-likes');
+        let likesCount = parseInt(likesElem.innerText.replace(/,/g, ''));
 
-        if (likesDB[likeKey]) {
-            video.likes -= 1;
-            delete likesDB[likeKey];
+        if (likesData[key]) {
+            delete likesData[key];
+            likesCount--;
         } else {
-            video.likes += 1;
-            likesDB[likeKey] = true;
+            likesData[key] = true;
+            likesCount++;
         }
-        saveDB();
-        document.getElementById('like-count').innerText = video.likes;
-        updateLikeButton();
+        
+        localStorage.setItem('yt_likes', JSON.stringify(likesData));
+        likesElem.innerText = likesCount.toLocaleString();
+        updateLikeSubUI();
     }
 
-    function updateLikeButton() {
-        const likeKey = `${currentUser}_${currentWatchingVideoId}`;
-        const btn = document.getElementById('like-btn');
-        if (likesDB[likeKey]) btn.classList.add('active');
-        else btn.classList.remove('active');
+    function toggleSub() {
+        if (!currentUser) return alert('로그인 후 이용 가능합니다.');
+        const channelName = document.getElementById('w-channel').innerText;
+        const key = `${currentUser}_${channelName}`;
+
+        if (subsData[key]) delete subsData[key];
+        else subsData[key] = true;
+
+        localStorage.setItem('yt_subs', JSON.stringify(subsData));
+        updateLikeSubUI();
     }
 
-    function toggleSubscribe() {
-        if (!currentUser) return alert('로그인이 필요합니다!');
-        const channelName = document.getElementById('watch-channel').innerText;
-        const subKey = `${currentUser}_${channelName}`;
+    function loadRecommendations() {
+        getAllVideos(videos => {
+            const grid = document.getElementById('recommend-grid');
+            grid.innerHTML = '';
+            // 현재 영상 제외하고 5개만 랜덤으로 보여주기
+            const recs = videos.filter(v => v.id !== currentVideoId).slice(0, 5);
+            
+            recs.forEach(vid => {
+                const el = document.createElement('div');
+                el.className = 'recommend-card';
+                el.onclick = () => playVideo(vid);
+                el.innerHTML = `
+                    <div class="rec-thumb">
+                        <span class="material-symbols-outlined" style="color:#555;">play_circle</span>
+                    </div>
+                    <div class="rec-info">
+                        <h4>${vid.title}</h4>
+                        <p>${vid.channel}</p>
+                        <p>조회수 ${vid.views.toLocaleString()}회</p>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        });
+    }
 
-        if (subsDB[subKey]) {
-            delete subsDB[subKey];
+    // ==========================================
+    // 6. 업로드 처리 (IndexedDB에 Blob으로 저장)
+    // ==========================================
+    function updateFileName(input) {
+        const display = document.getElementById('file-name-display');
+        if (input.files.length > 0) {
+            display.innerText = "선택된 파일: " + input.files[0].name;
         } else {
-            subsDB[subKey] = true;
-        }
-        saveDB();
-        updateSubButton(channelName);
-    }
-
-    function updateSubButton(channelName) {
-        const subKey = `${currentUser}_${channelName}`;
-        const btn = document.getElementById('sub-btn');
-        if (subsDB[subKey]) {
-            btn.innerText = "구독중";
-            btn.classList.add('active');
-        } else {
-            btn.innerText = "구독";
-            btn.classList.remove('active');
+            display.innerText = "";
         }
     }
 
-    // === 파일 업로드 로직 (FileReader를 이용한 Base64 인코딩) ===
-    function uploadVideo(event) {
-        event.preventDefault();
-        const title = document.getElementById('upload-title').value;
-        const fileInput = document.getElementById('upload-file');
+    function handleUpload(e) {
+        e.preventDefault();
+        const fileInput = document.getElementById('file-input');
+        const titleInput = document.getElementById('upload-title');
+        const btn = document.getElementById('upload-btn');
+
+        if (!fileInput.files.length) {
+            return alert('동영상 파일을 선택해주세요!');
+        }
+
         const file = fileInput.files[0];
-        const btn = document.getElementById('upload-submit-btn');
-
-        if (!file) return;
-
-        // 용량 체크 (대략 5MB 제한)
-        if(file.size > 5 * 1024 * 1024) {
-            alert('로컬 스토리지 한계로 5MB 이하의 영상만 업로드할 수 있습니다.');
-            return;
-        }
-
-        btn.innerText = "업로드 중... (잠시만 기다려주세요)";
+        btn.innerText = "업로드 처리 중...";
         btn.disabled = true;
 
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const videoData = e.target.result; // 영상을 문자열 형태로 변환
-            const newVideo = {
-                id: Date.now().toString(),
-                title: title,
-                src: videoData,
-                channel: currentUser || '익명',
-                views: 0,
-                likes: 0
-            };
-
-            videos.push(newVideo);
-            saveDB();
-            
-            alert('업로드가 완료되었습니다!');
-            document.getElementById('upload-title').value = '';
-            fileInput.value = '';
-            btn.innerText = "업로드 하기";
-            btn.disabled = false;
-            
-            showView('home');
+        // IndexedDB에 저장할 메타데이터 및 Blob 객체 구성
+        const newVideo = {
+            id: 'v_' + Date.now(),
+            title: titleInput.value,
+            channel: currentUser || '익명 채널',
+            views: 0,
+            likes: 0,
+            blob: file // <-- 성능 향상의 핵심: 원본 파일을 그대로 DB에 저장
         };
-        reader.readAsDataURL(file);
+
+        const transaction = db.transaction(['videos'], 'readwrite');
+        const store = transaction.objectStore('videos');
+        const request = store.add(newVideo);
+
+        request.onsuccess = () => {
+            alert('업로드가 완료되었습니다!');
+            fileInput.value = '';
+            document.getElementById('file-name-display').innerText = '';
+            titleInput.value = '';
+            btn.innerText = "업로드";
+            btn.disabled = false;
+            navigate('home');
+        };
+
+        request.onerror = () => {
+            alert('업로드 중 오류가 발생했습니다. 파일 크기가 너무 클 수 있습니다.');
+            btn.innerText = "업로드";
+            btn.disabled = false;
+        };
     }
-
-    // 초기 실행
-    renderNav();
-    if(document.getElementById('view-home').classList.contains('hidden') === false) {
-        renderHome();
-    }
-</script>
-
-</body>
-</html>
-                <p>첫 번째 테스트 영상</p>
-                <span>조회수 1.2만회 · 께랑께랑 공식</span>
-            </div>
-        </div>
-        <div class="video-card" onclick="showView('watch')">
-            <video src="dummy.mp4"></video>
-            <div class="info">
-                <p>고양이 세수하는 영상</p>
-                <span>조회수 5천회 · 귀여운동물</span>
-            </div>
-        </div>
-        <div class="video-card" onclick="showView('watch')">
-            <video src="dummy.mp4"></video>
-            <div class="info">
-                <p>브이로그: 오늘 하루</p>
-                <span>조회수 3백회 · 일상채널</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="view-watch" class="container view-section hidden">
-    <div class="watch-container">
-        <div class="main-video">
-            <video controls></video>
-            <h2 style="margin-bottom: 8px;">첫 번째 테스트 영상</h2>
-            <div style="display: flex; justify-content: space-between; color: #aaa;">
-                <span>조회수 1.2만회 · 좋아요 340개</span>
-                <div>
-                    <button style="background: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">👍 좋아요</button>
-                    <button style="background: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; margin-left: 8px;" onclick="showView('channel')">📺 채널 보기</button>
-                </div>
-            </div>
-        </div>
-        <div class="side-videos">
-            <h3 style="margin-top: 0;">추천 영상</h3>
-            <div class="recommend-item" onclick="showView('watch')">
-                <video src="dummy.mp4"></video>
-                <div>
-                    <div style="font-weight: bold; font-size: 14px;">고양이 세수하는 영상</div>
-                    <div style="font-size: 12px; color: #aaa; margin-top: 4px;">귀여운동물</div>
-                </div>
-            </div>
-            <div class="recommend-item" onclick="showView('watch')">
-                <video src="dummy.mp4"></video>
-                <div>
-                    <div style="font-weight: bold; font-size: 14px;">브이로그: 오늘 하루</div>
-                    <div style="font-size: 12px; color: #aaa; margin-top: 4px;">일상채널</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="view-channel" class="container view-section hidden">
-    <div class="channel-header">
-        <h1>📺 께랑께랑 공식</h1>
-        <p style="color: #aaa;">공식 영상이 업로드되는 채널입니다. 구독과 좋아요 부탁드려요!</p>
-    </div>
-    <h3>업로드한 동영상</h3>
-    <div class="grid">
-        <div class="video-card" onclick="showView('watch')">
-            <video src="dummy.mp4"></video>
-            <div class="info">
-                <p>첫 번째 테스트 영상</p>
-                <span>❤️ 340 | 👁 12,000</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="view-upload" class="container view-section hidden">
-    <div class="form-wrapper">
-        <form class="box" onsubmit="event.preventDefault(); alert('업로드 되었습니다!'); showView('home');">
-            <h2>동영상 업로드</h2>
-            <input type="text" placeholder="영상 제목" required>
-            <input type="file" accept="video/*" required style="padding: 0; background: transparent;">
-            <button type="submit">업로드</button>
-        </form>
-    </div>
-</div>
-
-<div id="view-login" class="container view-section hidden">
-    <div class="form-wrapper">
-        <form class="box" onsubmit="event.preventDefault(); login();">
-            <h2>로그인</h2>
-            <input type="text" placeholder="아이디" required>
-            <input type="password" placeholder="비밀번호" required>
-            <button type="submit">로그인</button>
-            <a class="link" onclick="showView('register')">계정이 없나요? 회원가입</a>
-        </form>
-    </div>
-</div>
-
-<div id="view-register" class="container view-section hidden">
-    <div class="form-wrapper">
-        <form class="box" onsubmit="event.preventDefault(); alert('가입 완료! 로그인해주세요.'); showView('login');">
-            <h2>회원가입</h2>
-            <input type="text" placeholder="아이디" required>
-            <input type="password" placeholder="비밀번호" required>
-            <button type="submit">가입하기</button>
-            <a class="link" onclick="showView('login')">이미 계정이 있나요? 로그인</a>
-        </form>
-    </div>
-</div>
-
-<script>
-    // 로그인 상태 관리 변수
-    let isLoggedIn = false;
-
-    // 네비게이션 버튼 렌더링 함수
-    function renderNav() {
-        const navContainer = document.getElementById('auth-buttons');
-        if (isLoggedIn) {
-            navContainer.innerHTML = `
-                <button onclick="showView('upload')">동영상 업로드</button>
-                <button class="red" onclick="logout()">로그아웃</button>
-            `;
-        } else {
-            navContainer.innerHTML = `
-                <button onclick="showView('login')">로그인</button>
-                <button class="red" onclick="showView('register')">회원가입</button>
-            `;
-        }
-    }
-
-    // 화면 전환 함수
-    function showView(viewId) {
-        // 모든 섹션 숨기기
-        const views = document.querySelectorAll('.view-section');
-        views.forEach(view => view.classList.add('hidden'));
-        
-        // 요청한 섹션만 보이기
-        document.getElementById('view-' + viewId).classList.remove('hidden');
-        window.scrollTo(0, 0); // 화면 최상단으로 스크롤 이동
-    }
-
-    // 로그인 처리 (데모용)
-    function login() {
-        isLoggedIn = true;
-        renderNav();
-        showView('home');
-    }
-
-    // 로그아웃 처리 (데모용)
-    function logout() {
-        isLoggedIn = false;
-        renderNav();
-        showView('home');
-    }
-
-    // 초기 실행
-    renderNav();
 </script>
 
 </body>
