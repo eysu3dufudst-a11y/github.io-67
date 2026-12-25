@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" aria-label="Home"><div class="pic logo"><span>logo.png</span><img src="images/logo.png" alt="" onerror="this.remove()"></div></a>
+  <a class="me" href="profile.html"><img src="images/avatar.png" alt="My avatar"><span><b class="guest-name">Guest</b> (Guest Mode)</span></a>
+</header>
+<nav><a href="index.html">Home</a><a href="games.html" class=on>Games</a><a href="profile.html">Profile</a></nav>
+<main>
+<section class="box">
+  <h2>Games</h2>
+  <input id="search" type="search" placeholder="Search games">
+  <div class="grid"><a class="card" href="game.html"><div class="pic thumb"><span>test-thumb.jpg</span><img src="images/test-thumb.jpg" alt="" onerror="this.remove()"></div><b>Test Game</b></a></div>
+  <p id="empty" hidden>No games found.</p>
+</section>
+<p><a class="back" href="index.html" onclick="if (history.length > 1) { history.back(); return false; }">&larr; Go Back</a></p>
+</main>
+<footer>Unofficial fan project. Not affiliated with Roblox.</footer>
+<script src="common.js"></script>
+<script>
+document.getElementById('search').oninput = function () {
+  var q = this.value.trim().toLowerCase(), shown = 0;
+  document.querySelectorAll('.card').forEach(function (c) {
+    var ok = c.querySelector('b').textContent.toLowerCase().includes(q);
+    c.hidden = !ok; if (ok) shown++;
+  });
+  document.getElementById('empty').hidden = shown > 0;
+};
+</script>
+</body>
+</html>

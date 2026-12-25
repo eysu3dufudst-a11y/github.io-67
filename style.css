@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e4d4; color: #222; font: 14px Verdana, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: #2f6b45; color: #fff; }
+nav { display: flex; background: #e58a2b; border-bottom: 3px solid #a85f14; }
+nav a { padding: 8px 18px; color: #fff; font-weight: bold; text-decoration: none; }
+nav a.on, nav a:hover { background: #a85f14; }
+main { max-width: 760px; margin: 0 auto; padding: 12px; }
+.box { background: #fff; border: 2px solid #8a836e; padding: 12px; margin-bottom: 12px; }
+h2 { margin: 0 0 10px; font-size: 16px; border-bottom: 2px dotted #8a836e; padding-bottom: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.card { border: 1px solid #aaa; padding: 6px; color: #222; text-decoration: none; }
+[hidden] { display: none !important; }
+.pic { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #ddd; color: #555; font-size: 12px; }
+.pic img { position: absolute; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.logo { width: 160px; height: 44px; }
+.logo img { background: #2f6b45; object-position: left; }
+.thumb { aspect-ratio: 4 / 3; margin-bottom: 4px; }
+.banner { aspect-ratio: 16 / 7; margin-bottom: 10px; }
+.avatar { width: 160px; height: 200px; }
+#play { display: block; width: 180px; height: 180px; padding: 0; border: 0; background: url(images/play-button.png) top center / 100% 200% no-repeat; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#play:active { background-position: bottom center; }
+#notice { padding: 10px; background: #fff3c4; border: 2px solid #a85f14; font-weight: bold; }
+input[type=search] { width: 100%; padding: 8px; margin-bottom: 10px; }
+.logo { width: 130px; }
+.logo img { object-fit: cover; }
+.me { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+.me img { width: 40px; height: 48px; object-fit: contain; background: #fff; border-radius: 4px; }
+.thumb, .banner { aspect-ratio: 16 / 10; }
+.banner { max-width: 480px; }
+#banner-home { aspect-ratio: 16 / 7; max-width: none; }
+.avatar { width: 120px; height: 160px; background: #fff; }
+.back { color: #1d5c9c; font-weight: bold; }
+footer { text-align: center; padding: 12px; font-size: 11px; color: #666; }

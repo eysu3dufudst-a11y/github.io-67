@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" aria-label="Home"><div class="pic logo"><span>logo.png</span><img src="images/logo.png" alt="" onerror="this.remove()"></div></a>
+  <a class="me" href="profile.html"><img src="images/avatar.png" alt="My avatar"><span><b class="guest-name">Guest</b> (Guest Mode)</span></a>
+</header>
+<nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="profile.html" class=on>Profile</a></nav>
+<main>
+<section class="box">
+  <h2><span class="guest-name">Guest</span>'s Profile</h2>
+  <div class="pic avatar"><span>profile.png</span><img src="images/profile.png" alt="" onerror="this.remove()"></div>
+  <p>Status: Guest<br>Friends: Not available for guests.</p>
+</section>
+<p><a class="back" href="index.html" onclick="if (history.length > 1) { history.back(); return false; }">&larr; Go Back</a></p>
+</main>
+<footer>Unofficial fan project. Not affiliated with Roblox.</footer>
+<script src="common.js"></script>
+
+</body>
+</html>

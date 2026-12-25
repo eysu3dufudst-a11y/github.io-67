@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Game</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" aria-label="Home"><div class="pic logo"><span>logo.png</span><img src="images/logo.png" alt="" onerror="this.remove()"></div></a>
+  <a class="me" href="profile.html"><img src="images/avatar.png" alt="My avatar"><span><b class="guest-name">Guest</b> (Guest Mode)</span></a>
+</header>
+<nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="profile.html">Profile</a></nav>
+<main>
+<section class="box">
+  <h2>Test Game</h2>
+  <div class="pic banner"><span>test-thumb.jpg</span><img src="images/test-thumb.jpg" alt="" onerror="this.remove()"></div>
+  <p>This is a test game.</p>
+  <button id="play" type="button" aria-label="Play Now"></button>
+  <p id="notice" role="alert" hidden>The server is under maintenance. Please try again later.</p>
+</section>
+<p><a class="back" href="index.html" onclick="if (history.length > 1) { history.back(); return false; }">&larr; Go Back</a></p>
+</main>
+<footer>Unofficial fan project. Not affiliated with Roblox.</footer>
+<script src="common.js"></script>
+<script>
+var play = document.getElementById('play');
+play.addEventListener('touchstart', function () {}, { passive: true }); // lets iPhone show the pressed image
+play.onclick = function () { document.getElementById('notice').hidden = false; };
+</script>
+</body>
+</html>
